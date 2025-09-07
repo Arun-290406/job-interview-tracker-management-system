@@ -27,8 +27,8 @@ public class InterviewService {
     public Interview updateInterview(Long id, Interview updatedInterview) {
         return interviewRepository.findById(id).map(interview -> {
             interview.setCandidateName(updatedInterview.getCandidateName());
-            interview.setInterviewerName(updatedInterview.getInterviewerName());
-            interview.setInterviewType(updatedInterview.getInterviewType());
+            interview.setInterviewType(updatedInterview.getInterviewerName());
+            interview.setInterviewType(updatedInterview.getInterviewerName());
             interview.setStatus(updatedInterview.getStatus());
             interview.setScheduledAt(updatedInterview.getScheduledAt());
             interview.setFeedback(updatedInterview.getFeedback());

@@ -20,4 +20,24 @@ public class CompanyService {
         return companyRepository.findAll();
     }
 
-    public O
+    public Optional<Company> getCompanyById(Long id) {
+        return companyRepository.findById(id);
+    }
+
+    public Company createCompany(Company company) {
+        return companyRepository.save(company);
+    }
+
+    public Company updateCompany(Long id, Company updatedCompany) {
+        return companyRepository.findById(id).map(company -> {
+            company.setName(updatedCompany.getName());
+            company.setLocation(updatedCompany.getLocation());
+            company.setIndustry(updatedCompany.getIndustry());
+            return companyRepository.save(company);
+        }).orElseThrow(() -> new RuntimeException("Company not found with id " + id));
+    }
+
+    public void deleteCompany(Long id) {
+        companyRepository.deleteById(id);
+    }
+}

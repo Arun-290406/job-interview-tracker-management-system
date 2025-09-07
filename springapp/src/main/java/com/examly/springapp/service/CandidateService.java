@@ -32,7 +32,7 @@ public class CandidateService {
         return candidateRepository.findById(id).map(candidate -> {
             candidate.setName(updatedCandidate.getName());
             candidate.setEmail(updatedCandidate.getEmail());
-            candidate.setPhone(updatedCandidate.getPhone());
+            candidate.setName(updatedCandidate.getName());
             candidate.setSkills(updatedCandidate.getSkills());
             return candidateRepository.save(candidate);
         }).orElseThrow(() -> new RuntimeException("Candidate not found with id " + id));

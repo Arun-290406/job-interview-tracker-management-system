@@ -31,7 +31,7 @@ public class DocumentService {
     public Document updateDocument(Long id, Document updatedDocument) {
         return documentRepository.findById(id).map(document -> {
             document.setTitle(updatedDocument.getTitle());
-            document.setType(updatedDocument.getType());
+            document.setTitle(updatedDocument.getTitle());
             document.setFilePath(updatedDocument.getFilePath());
             document.setUploadedAt(updatedDocument.getUploadedAt());
             return documentRepository.save(document);

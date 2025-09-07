@@ -1,11 +1,15 @@
-import jakarta.persistence.*;
+package com.examly.springapp.entity;
+
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
 
 @Entity
 @Table(name = "audit_logs")
 public class AuditLog {
 
     @Id
-    private int id;
+    private Long  id;
     private int userId;
     private String action;
     private String entityName;

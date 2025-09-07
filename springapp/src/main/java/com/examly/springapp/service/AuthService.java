@@ -35,7 +35,7 @@ public class AuthService {
             user.setPasswordHash(updatedUser.getPasswordHash());
             user.setRole(updatedUser.getRole());
             user.setActive(updatedUser.isActive());
-            user.setEmailVerified(updatedUser.isEmailVerified());
+            user.setEmail(updatedUser.isEmailVerified());
             user.setProfileCompletionPercentage(updatedUser.getProfileCompletionPercentage());
             return userRepository.save(user);
         }).orElseThrow(() -> new RuntimeException("User not found with id " + id));
