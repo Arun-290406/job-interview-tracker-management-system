@@ -2,41 +2,36 @@ package com.examly.springapp.controller;
 
 import com.examly.springapp.entity.User;
 import com.examly.springapp.repository.UserRepository;
+import com.examly.springapp.service.UserService;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
 public class UserController {
 
-    private final UserRepository userRepository;
 
-    public UserController(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    UserService user_service;
 
-    @GetMapping
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
-    }
-
-    @GetMapping("/fetchuserdata")
-    public User getUserById(@PathVariable Long id) {
-        return userRepository.findById(id).orElseThrow();
+    @GetMapping("//fetchuserdata")
+    public List<User> fetchuserdata() {
+        return user_service.fetchuserdetails();
     }
 
     @PostMapping("/insertuserdata")
-    public User createUser(@RequestBody User user) {
-        return userRepository.save(user);
+    public User insertUserData(@RequestBody User data) {
+        return user_service.insertUserDetails(data);
     }
 
     @PutMapping("/updateuserdata/{id}")
-    public User updateUser(@PathVariable Long id, @RequestBody User user) {
-        user.setId(Math.toIntExact(id));
-        return userRepository.save(user);
+    public String updateUserByPreferences(@RequestBody User data, @PathVariable int id) {
+        return user_service.updateUserRecords(data,id);
     }
 
     @DeleteMapping("/deleteuserdata/{id}")
-    public void deleteUser(@PathVariable Long id) {
-        userRepository.deleteById(id);
+    public String deleteUserById(@PathVariable int id) {
+        return user_service.deleteUserRecords(id);
     }
 }

@@ -6,9 +6,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface CandidateRepository extends JpaRepository<Candidate, Long> {
+public interface CandidateRepository extends JpaRepository<Candidate, Integer > {
 
-    List<Candidate> findByExperienceLevel(String experienceLevel);
-    List<Candidate> findByPreferredLocation(String preferredLocation);
-    List<Candidate> findByCareerCounselorId(int counselorId);
 }

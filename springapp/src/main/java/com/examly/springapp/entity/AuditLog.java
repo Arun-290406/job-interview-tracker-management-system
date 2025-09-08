@@ -9,7 +9,7 @@ import javax.persistence.Table;
 public class AuditLog {
 
     @Id
-    private Long  id;
+    private int  id;
     private int userId;
     private String action;
     private String entityName;

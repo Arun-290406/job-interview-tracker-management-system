@@ -6,9 +6,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface DocumentRepository extends JpaRepository<Document, Long> {
+public interface DocumentRepository extends JpaRepository<Document, Integer> {
 
-    List<Document> findByUserId(int userId);
-    List<Document> findByStatus(String status);
-    List<Document> findByFileType(String fileType);
 }

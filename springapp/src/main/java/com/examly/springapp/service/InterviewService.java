@@ -2,40 +2,45 @@ package com.examly.springapp.service;
 
 import com.examly.springapp.entity.Interview;
 import com.examly.springapp.repository.InterviewRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class InterviewService {
 
-    private final InterviewRepository interviewRepository;
+    @Autowired
+    InterviewRepository interview_repo;
+    public List<Interview> fetchinterviewdetails() {
+        return interview_repo.findAll();
 
-    public InterviewService(InterviewRepository interviewRepository) {
-        this.interviewRepository = interviewRepository;
     }
-    public List<Interview> getAllInterviews() {
-        return interviewRepository.findAll();
+    public Interview insertInterviewDetails(Interview data) {
+        return interview_repo.save(data);
+
     }
-    public Optional<Interview> getInterviewById(Long id) {
-        return interviewRepository.findById(id);
+    public String updateInterviewRecords(Interview data, int id) {
+        if(interview_repo.existsById(id))
+        {
+            interview_repo.save(data);
+            return "Data updates successfully";
+        }
+        else
+        {
+            return "Data not updated";
+        }
     }
-    public Interview createInterview(Interview interview) {
-        return interviewRepository.save(interview);
-    }
-    public Interview updateInterview(Long id, Interview updatedInterview) {
-        return interviewRepository.findById(id).map(interview -> {
-            interview.setCandidateName(updatedInterview.getCandidateName());
-            interview.setInterviewType(updatedInterview.getInterviewerName());
-            interview.setInterviewType(updatedInterview.getInterviewerName());
-            interview.setStatus(updatedInterview.getStatus());
-            interview.setScheduledAt(updatedInterview.getScheduledAt());
-            interview.setFeedback(updatedInterview.getFeedback());
-            return interviewRepository.save(interview);
-        }).orElseThrow(() -> new RuntimeException("Interview not found with id " + id));
-    }
-    public void deleteInterview(Long id) {
-        interviewRepository.deleteById(id);
+    public String deleteInterviewRecords(int id) {
+        if(interview_repo.existsById(id))
+        {
+            interview_repo.deleteById(id);
+            return "Data deleted successfully";
+        }
+        else
+        {
+            return id+"Data not found";
+        }
     }
 }

@@ -6,9 +6,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface CompanyRepository extends JpaRepository<Company, Long> {
+public interface CompanyRepository extends JpaRepository<Company, Integer> {
 
-    List<Company> findByIndustry(String industry);
-    List<Company> findByLocation(String location);
-    List<Company> findByIsRemoteFriendly(boolean isRemoteFriendly);
 }
