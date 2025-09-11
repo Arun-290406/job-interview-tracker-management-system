@@ -1,43 +1,53 @@
-// package com.examly.springapp.service;
+package com.examly.springapp.service;
 
-// import com.examly.springapp.entity.Company;
-// import com.examly.springapp.repository.CompanyRepository;
-// import org.springframework.stereotype.Service;
+import com.examly.springapp.entity.Company;
+import com.examly.springapp.repository.CompanyRepository;
 
-// import java.util.List;
-// import java.util.Optional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-// @Service
-// public class CompanyService {
+import java.util.List;
 
-//     private final CompanyRepository companyRepository;
+@Service
+public class CompanyService {
+    @Autowired
+    CompanyRepository company_repo;
 
-//     public CompanyService(CompanyRepository companyRepository) {
-//         this.companyRepository = companyRepository;
-//     }
+    public List<Company> fetchcompanydetails() {
+        return company_repo.findAll();
+       
+    }
 
-//     public List<Company> getAllCompanies() {
-//         return companyRepository.findAll();
-//     }
+    public Company insertCompanyDetails(Company data) {
+        return company_repo.save(data);
+        
+    }
 
-//     public Optional<Company> getCompanyById(Long id) {
-//         return companyRepository.findById(id);
-//     }
+    public String updateCompanyRecords(Company data, int id) {
+         if(company_repo.existsById(id))
+        {
+            company_repo.save(data);
+            return "Data updates successfully";
+        }
+        else
+        {
+            return "Data not updated";
+        }
+        
+    }
 
-//     public Company createCompany(Company company) {
-//         return companyRepository.save(company);
-//     }
+    public String deleteCompanyRecords(int id) {
+        if(company_repo.existsById(id))
+        {
+            company_repo.deleteById(id);
+            return "Data deleted successfully";
+        }
+        else
+        {
+            return id+"Data not found";
+        }
+        
+    }
 
-//     public Company updateCompany(Long id, Company updatedCompany) {
-//         return companyRepository.findById(id).map(company -> {
-//             company.setName(updatedCompany.getName());
-//             company.setLocation(updatedCompany.getLocation());
-//             company.setIndustry(updatedCompany.getIndustry());
-//             return companyRepository.save(company);
-//         }).orElseThrow(() -> new RuntimeException("Company not found with id " + id));
-//     }
 
-//     public void deleteCompany(Long id) {
-//         companyRepository.deleteById(id);
-//     }
-// }
+}

@@ -1,44 +1,55 @@
-// package com.examly.springapp.service;
+package com.examly.springapp.service;
 
-// import com.examly.springapp.entity.Application;
-// import com.examly.springapp.repository.ApplicationRepository;
-// import org.springframework.stereotype.Service;
+import com.examly.springapp.entity.Application;
+import com.examly.springapp.repository.ApplicationRepository;
 
-// import java.util.List;
-// import java.util.Optional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-// @Service
-// public class ApplicationService {
+import java.util.List;
 
-//     private final ApplicationRepository applicationRepository;
+@Service
+public class ApplicationService {
+    @Autowired
+    ApplicationRepository application_repo;
 
-//     public ApplicationService(ApplicationRepository applicationRepository) {
-//         this.applicationRepository = applicationRepository;
-//     }
+    public List<Application> fetchapplicationdetails() {
+                return application_repo.findAll();
 
-//     public List<Application> getAllApplications() {
-//         return applicationRepository.findAll();
-//     }
+    }
 
-//     public Optional<Application> getApplicationById(Long id) {
-//         return applicationRepository.findById(id);
-//     }
+    public Application insertApplicationDetails(Application data) {
+                return application_repo.save(data);
 
-//     public Application createApplication(Application application) {
-//         return applicationRepository.save(application);
-//     }
+        
+    }
 
-//     public Application updateApplication(Long id, Application updatedApplication) {
-//         return applicationRepository.findById(id).map(application -> {
-//             application.setCandidateName(updatedApplication.getCandidateName());
-//             application.setPosition(updatedApplication.getPosition());
-//             application.setStatus(updatedApplication.getStatus());
-//             application.setAppliedAt(updatedApplication.getAppliedAt());
-//             return applicationRepository.save(application);
-//         }).orElseThrow(() -> new RuntimeException("Application not found with id " + id));
-//     }
+    public String updateApplicationRecords(Application data, int id) {
+         if(application_repo.existsById(id))
+        {
+            application_repo.save(data);
+            return "Data updates successfully";
+        }
+        else
+        {
+            return "Data not updated";
+        }
+        
+    }
+       
 
-//     public void deleteApplication(Long id) {
-//         applicationRepository.deleteById(id);
-//     }
-// }
+    public String deleteApplicationRecords(int id) {
+        
+     if(application_repo.existsById(id))
+        {
+            application_repo.deleteById(id);
+            return "Data deleted successfully";
+        }
+        else
+        {
+            return id+"Data not found";
+        }
+       
+    }
+
+}

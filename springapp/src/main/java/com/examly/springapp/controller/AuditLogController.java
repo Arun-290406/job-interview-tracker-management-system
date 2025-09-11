@@ -1,36 +1,37 @@
-// package com.examly.springapp.controller;
+package com.examly.springapp.controller;
 
-// import com.examly.springapp.entity.AuditLog;
-// import com.examly.springapp.repository.AuditLogRepository;
-// import org.springframework.web.bind.annotation.*;
-// import java.util.List;
+import com.examly.springapp.entity.AuditLog;
+import com.examly.springapp.service.AuditLogService;
 
-// @RestController
-// public class AuditLogController {
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
-//     private final AuditLogRepository auditLogRepository;
+@RestController
+@RequestMapping("/api") 
+public class AuditLogController {
+    @Autowired
+    AuditLogService auditlog_service;
 
-//     public AuditLogController(AuditLogRepository auditLogRepository) {
-//         this.auditLogRepository = auditLogRepository;
-//     }
+    @GetMapping("/auditlog")
+    public List<AuditLog> fetchauditlogdata() {
+        return auditlog_service.fetchAuditLogdetails();
+    }
 
-//     @GetMapping("/fetchauditlogdata")
-//     public List<AuditLog> getAllAuditLogs() {
-//         return auditLogRepository.findAll();
-//     }
+    @PostMapping("/auditlog")
+    public AuditLog insertAuditLogData(@RequestBody AuditLog data) {
+        return auditlog_service.insertAuditLogDetails(data);
+    }
 
-//     @GetMapping("/fetchauditlogdata/{id}")
-//     public AuditLog getAuditLogById(@PathVariable Long id) {
-//         return auditLogRepository.findById(id).orElseThrow();
-//     }
+    @PutMapping("/auditlog/{id}")
+    public String updateAuditLogByPreferences(@RequestBody AuditLog data, @PathVariable int id) {
+        return auditlog_service.updateAuditLogRecords(data,id);
+    }
 
-//     @PostMapping("/insertauditlogdata")
-//     public AuditLog createAuditLog(@RequestBody AuditLog auditLog) {
-//         return auditLogRepository.save(auditLog);
-//     }
+    @DeleteMapping("/auditlog/{id}")
+    public String deleteAuditLogById(@PathVariable int id) {
+        return auditlog_service.deleteAuditLogRecords(id);
+    }
 
-//     @DeleteMapping("/deleteauditlogdata/{id}")
-//     public void deleteAuditLog(@PathVariable Long id) {
-//         auditLogRepository.deleteById(id);
-//     }
-// }
+    
+}

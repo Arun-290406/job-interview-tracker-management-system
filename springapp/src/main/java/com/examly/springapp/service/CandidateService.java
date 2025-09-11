@@ -1,44 +1,53 @@
-// package com.examly.springapp.service;
+package com.examly.springapp.service;
 
-// import com.examly.springapp.entity.Candidate;
-// import com.examly.springapp.repository.CandidateRepository;
-// import org.springframework.stereotype.Service;
+import com.examly.springapp.entity.Candidate;
+import com.examly.springapp.repository.CandidateRepository;
 
-// import java.util.List;
-// import java.util.Optional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-// @Service
-// public class CandidateService {
+import java.util.List;
 
-//     private final CandidateRepository candidateRepository;
+@Service
+public class CandidateService {
+    @Autowired
+    CandidateRepository candidate_repo;
 
-//     public CandidateService(CandidateRepository candidateRepository) {
-//         this.candidateRepository = candidateRepository;
-//     }
+    public List<Candidate> fetchcandidatedetails() {
+        return candidate_repo.findAll();
+        
+    }
 
-//     public List<Candidate> getAllCandidates() {
-//         return candidateRepository.findAll();
-//     }
+    public Candidate insertCandidateDetails(Candidate data) {
+        return candidate_repo.save(data);
+        
+    }
 
-//     public Optional<Candidate> getCandidateById(Long id) {
-//         return candidateRepository.findById(id);
-//     }
+    public String updateCandidateRecords(Candidate data, int id) {
+         if(candidate_repo.existsById(id))
+        {
+            candidate_repo.save(data);
+            return "Data updates successfully";
+        }
+        else
+        {
+            return "Data not updated";
+        }
+        
+    }
 
-//     public Candidate createCandidate(Candidate candidate) {
-//         return candidateRepository.save(candidate);
-//     }
+    public String deleteCandidateRecords(int id) {
+         if(candidate_repo.existsById(id))
+        {
+            candidate_repo.deleteById(id);
+            return "Data deleted successfully";
+        }
+        else
+        {
+            return id+"Data not found";
+        }
+       
+    }
 
-//     public Candidate updateCandidate(Long id, Candidate updatedCandidate) {
-//         return candidateRepository.findById(id).map(candidate -> {
-//             candidate.setName(updatedCandidate.getName());
-//             candidate.setEmail(updatedCandidate.getEmail());
-//             candidate.setName(updatedCandidate.getName());
-//             candidate.setSkills(updatedCandidate.getSkills());
-//             return candidateRepository.save(candidate);
-//         }).orElseThrow(() -> new RuntimeException("Candidate not found with id " + id));
-//     }
-
-//     public void deleteCandidate(Long id) {
-//         candidateRepository.deleteById(id);
-//     }
-// }
+    
+}

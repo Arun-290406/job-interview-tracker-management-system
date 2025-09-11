@@ -1,42 +1,35 @@
-// package com.examly.springapp.controller;
+package com.examly.springapp.controller;
 
-// import com.examly.springapp.entity.Document;
-// import com.examly.springapp.repository.DocumentRepository;
-// import org.springframework.web.bind.annotation.*;
-// import java.util.List;
+import com.examly.springapp.entity.Document;
+import com.examly.springapp.service.DocumentService;
 
-// @RestController
-// public class DocumentController {
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
-//     private final DocumentRepository documentRepository;
+@RestController
+@RequestMapping("/api")
+public class DocumentController {
+    @Autowired
+    DocumentService document_service;
 
-//     public DocumentController(DocumentRepository documentRepository) {
-//         this.documentRepository = documentRepository;
-//     }
+    @GetMapping("/document")
+    public List<Document> fetchdocumentdata() {
+        return document_service.fetchdocumentdetails();
+    }
 
-//     @GetMapping("/fetchdocumentdata")
-//     public List<Document> getAllDocuments() {
-//         return documentRepository.findAll();
-//     }
+    @PostMapping("/document")
+    public Document insertDocumentData(@RequestBody Document data) {
+        return document_service.insertDocumentDetails(data);
+    }
 
-//     @GetMapping("/fetchdocumentdata/{id}")
-//     public Document getDocumentById(@PathVariable Long id) {
-//         return documentRepository.findById(id).orElseThrow();
-//     }
+    @PutMapping("/document/{id}")
+    public String updateDocumentByPreferences(@RequestBody Document data, @PathVariable int id) {
+        return document_service.updateDocumentRecords(data,id);
+    }
 
-//     @PostMapping("/insertdocumentdata")
-//     public Document createDocument(@RequestBody Document document) {
-//         return documentRepository.save(document);
-//     }
-
-//     @PutMapping("/updatedocumentdata/{id}")
-//     public Document updateDocument(@PathVariable Long id, @RequestBody Document document) {
-//         document.setId(Math.toIntExact(id));
-//         return documentRepository.save(document);
-//     }
-
-//     @DeleteMapping("/deletedocumentdata/{id}")
-//     public void deleteDocument(@PathVariable Long id) {
-//         documentRepository.deleteById(id);
-//     }
-// }
+    @DeleteMapping("/document/{id}")
+    public String deleteDocumentById(@PathVariable int id) {
+        return document_service.deleteDocumentRecords(id);
+    }
+}

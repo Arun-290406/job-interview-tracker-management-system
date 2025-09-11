@@ -1,44 +1,50 @@
-// package com.examly.springapp.service;
+package com.examly.springapp.service;
 
-// import com.examly.springapp.entity.Document;
-// import com.examly.springapp.repository.DocumentRepository;
-// import org.springframework.stereotype.Service;
+import com.examly.springapp.entity.Document;
+import com.examly.springapp.repository.DocumentRepository;
 
-// import java.util.List;
-// import java.util.Optional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-// @Service
-// public class DocumentService {
+import java.util.List;
 
-//     private final DocumentRepository documentRepository;
+@Service
+public class DocumentService {
+        @Autowired
+        DocumentRepository document_repo;
 
-//     public DocumentService(DocumentRepository documentRepository) {
-//         this.documentRepository = documentRepository;
-//     }
+    public List<Document> fetchdocumentdetails() {
+                return document_repo.findAll();
+    }
 
-//     public List<Document> getAllDocuments() {
-//         return documentRepository.findAll();
-//     }
+    public Document insertDocumentDetails(Document data) {
+                return document_repo.save(data);
 
-//     public Optional<Document> getDocumentById(Long id) {
-//         return documentRepository.findById(id);
-//     }
+    }
 
-//     public Document createDocument(Document document) {
-//         return documentRepository.save(document);
-//     }
+    public String updateDocumentRecords(Document data, int id) {
+         if(document_repo.existsById(id))
+        {
+            document_repo.save(data);
+            return "Data updates successfully";
+        }
+        else
+        {
+            return "Data not updated";
+        }
+    }
 
-//     public Document updateDocument(Long id, Document updatedDocument) {
-//         return documentRepository.findById(id).map(document -> {
-//             document.setTitle(updatedDocument.getTitle());
-//             document.setTitle(updatedDocument.getTitle());
-//             document.setFilePath(updatedDocument.getFilePath());
-//             document.setUploadedAt(updatedDocument.getUploadedAt());
-//             return documentRepository.save(document);
-//         }).orElseThrow(() -> new RuntimeException("Document not found with id " + id));
-//     }
+    public String deleteDocumentRecords(int id) {
+         if(document_repo.existsById(id))
+        {
+            document_repo.deleteById(id);
+            return "Data deleted successfully";
+        }
+        else
+        {
+            return id+"Data not found";
+        }
+    }
 
-//     public void deleteDocument(Long id) {
-//         documentRepository.deleteById(id);
-//     }
-// }
+    
+}

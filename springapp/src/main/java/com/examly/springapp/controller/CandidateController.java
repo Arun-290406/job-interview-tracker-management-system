@@ -1,43 +1,36 @@
-// package com.examly.springapp.controller;
+package com.examly.springapp.controller;
 
-// import com.examly.springapp.entity.Candidate;
-// import com.examly.springapp.repository.CandidateRepository;
-// import org.springframework.web.bind.annotation.*;
-// import java.util.List;
+import com.examly.springapp.entity.Candidate;
+import com.examly.springapp.service.CandidateService;
 
-// @RestController
-// @RequestMapping("/candidates") 
-// public class CandidateController {
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
-//     private final CandidateRepository candidateRepository;
+@RestController
+@RequestMapping("/api") 
+public class CandidateController {
 
-//     public CandidateController(CandidateRepository candidateRepository) {
-//         this.candidateRepository = candidateRepository;
-//     }
+     @Autowired
+    CandidateService candidate_service;
 
-//     @GetMapping
-//     public List<Candidate> getAllCandidates() {
-//         return candidateRepository.findAll();
-//     }
+    @GetMapping("/candidate")
+    public List<Candidate> fetchcandidatedata() {
+        return candidate_service.fetchcandidatedetails();
+    }
 
-//     @GetMapping("/{id}")
-//     public Candidate getCandidateById(@PathVariable Long id) {
-//         return candidateRepository.findById(id).orElseThrow();
-//     }
+    @PostMapping("/candidate")
+    public Candidate insertCandidateData(@RequestBody Candidate data) {
+        return candidate_service.insertCandidateDetails(data);
+    }
 
-//     @PostMapping
-//     public Candidate createCandidate(@RequestBody Candidate candidate) {
-//         return candidateRepository.save(candidate);
-//     }
+    @PutMapping("/candidate/{id}")
+    public String updateCandidateByPreferences(@RequestBody Candidate data, @PathVariable int id) {
+        return candidate_service.updateCandidateRecords(data,id);
+    }
 
-//     @PutMapping("/{id}")
-//     public Candidate updateCandidate(@PathVariable Long id, @RequestBody Candidate candidate) {
-//         candidate.setId(Math.toIntExact(id));
-//         return candidateRepository.save(candidate);
-//     }
-
-//     @DeleteMapping("/{id}")
-//     public void deleteCandidate(@PathVariable Long id) {
-//         candidateRepository.deleteById(id);
-//     }
-// }
+    @DeleteMapping("/candidate/{id}")
+    public String deleteCandidateById(@PathVariable int id) {
+        return candidate_service.deleteCandidateRecords(id);
+    }
+}

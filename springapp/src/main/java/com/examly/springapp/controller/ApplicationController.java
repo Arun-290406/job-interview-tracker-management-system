@@ -1,42 +1,37 @@
-// package com.examly.springapp.controller;
+package com.examly.springapp.controller;
 
-// import com.examly.springapp.entity.Application;
-// import com.examly.springapp.repository.ApplicationRepository;
-// import org.springframework.web.bind.annotation.*;
-// import java.util.List;
+import com.examly.springapp.entity.Application;
+import com.examly.springapp.service.ApplicationService;
 
-// @RestController
-// public class ApplicationController {
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
-//     private final ApplicationRepository applicationRepository;
+@RestController
+@RequestMapping("/api") 
+public class ApplicationController {
+     @Autowired
+    ApplicationService application_service;
 
-//     public ApplicationController(ApplicationRepository applicationRepository) {
-//         this.applicationRepository = applicationRepository;
-//     }
+    @GetMapping("/application")
+    public List<Application> fetchapplicationdata() {
+        return application_service.fetchapplicationdetails();
+    }
 
-//     @GetMapping("/fetchapplicationdata")
-//     public List<Application> getAllApplications() {
-//         return applicationRepository.findAll();
-//     }
+    @PostMapping("/application")
+    public Application insertApplicationData(@RequestBody Application data) {
+        return application_service.insertApplicationDetails(data);
+    }
 
-//     @GetMapping("/fetchapplicationdata/{id}")
-//     public Application getApplicationById(@PathVariable Long id) {
-//         return applicationRepository.findById(id).orElseThrow();
-//     }
+    @PutMapping("/application/{id}")
+    public String updateApplicationByPreferences(@RequestBody Application data, @PathVariable int id) {
+        return application_service.updateApplicationRecords(data,id);
+    }
 
-//     @PostMapping("/insertapplicationdata")
-//     public Application createApplication(@RequestBody Application application) {
-//         return applicationRepository.save(application);
-//     }
+    @DeleteMapping("/application/{id}")
+    public String deleteApplicationById(@PathVariable int id) {
+        return application_service.deleteApplicationRecords(id);
+    }
 
-//     @PutMapping("/updateapplicationdata/{id}")
-//     public Application updateApplication(@PathVariable Long id, @RequestBody Application application) {
-//         application.setId(Math.toIntExact(id));
-//         return applicationRepository.save(application);
-//     }
-
-//     @DeleteMapping("/deleteapplicationdata/{id}")
-//     public void deleteApplication(@PathVariable Long id) {
-//         applicationRepository.deleteById(id);
-//     }
-// }
+    
+}
