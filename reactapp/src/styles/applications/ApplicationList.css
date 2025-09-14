@@ -1,0 +1,124 @@
+.application-list-container {
+  padding: 20px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+.application-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.application-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.application-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.company {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #374151;
+}
+
+.candidate {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status.applied {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status.under-review {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.status.interview {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.status.offered {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-view,
+.btn-manage {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-view {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-manage {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn-view:hover {
+  background: #1d4ed8;
+}
+
+.btn-manage:hover {
+  background: #d1d5db;
+}
+
+.empty {
+  font-size: 14px;
+  color: #6b7280;
+}

@@ -1,0 +1,97 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+.dashboard-container h2 {
+  color: #2a4365;
+  margin-bottom: 10px;
+}
+
+.dashboard-container p {
+  margin-bottom: 20px;
+  color: #4a5568;
+}
+
+.company-profile-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.company-profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.company-profile-card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #2b6cb0;
+}
+
+.company-profile-card .company-industry {
+  color: #718096;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.company-details {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+  color: #2d3748;
+}
+
+.company-details li {
+  margin-bottom: 6px;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.btn-primary {
+  background: #2b6cb0;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #2c5282;
+}
+
+.btn-secondary {
+  background: #edf2f7;
+  color: #2d3748;
+  border: 1px solid #cbd5e0;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.btn-danger {
+  background: #e53e3e;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-danger:hover {
+  background: #c53030;
+}

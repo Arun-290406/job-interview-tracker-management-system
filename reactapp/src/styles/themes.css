@@ -1,0 +1,11 @@
+/* themes.css - simple light/dark tokens (expandable) */
+:root {
+  --bg: #f4f6f8;
+  --card: #fff;
+}
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --card: #071021;
+  color: #e6eef8;
+  background: #071021;
+}

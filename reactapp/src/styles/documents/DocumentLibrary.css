@@ -1,0 +1,105 @@
+/* ==========================
+   Document Library Styling
+   ========================== */
+
+.dashboard-container {
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.dashboard-container h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #0077b6;
+}
+
+.dashboard-container p {
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.dashboard-container h3 {
+  margin: 20px 0 10px;
+  font-size: 22px;
+  color: #023e8a;
+}
+
+/* Cards Layout */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-card h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  color: #03045e;
+}
+
+.dashboard-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+.company {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background: #0077b6;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #023e8a;
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  background: #90e0ef;
+  color: #023e8a;
+}
+
+.btn-secondary:hover {
+  background: #48cae4;
+  transform: scale(1.05);
+}
+
+.btn-danger {
+  background: #ef233c;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #d90429;
+  transform: scale(1.05);
+}

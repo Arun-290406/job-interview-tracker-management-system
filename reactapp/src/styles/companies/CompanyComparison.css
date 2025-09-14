@@ -1,0 +1,69 @@
+.comparison-table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: "Inter", sans-serif;
+}
+
+.comparison-row {
+  display: table-row;
+}
+
+.comparison-attribute {
+  display: table-cell;
+  font-weight: 600;
+  background: #f1f5f9;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  width: 200px;
+}
+
+.comparison-company {
+  display: table-cell;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.header-row .comparison-attribute {
+  background: #0077b6;
+  color: #fff;
+}
+
+.header-row .comparison-company {
+  background: #0077b6;
+  color: #fff;
+  font-weight: 600;
+}
+
+button {
+  margin: 4px 0;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #0077b6;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: #fff;
+}
+
+.btn-view {
+  background: #10b981; /* green */
+  color: #fff;
+  width: 100%;
+}

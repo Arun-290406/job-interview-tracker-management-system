@@ -1,0 +1,96 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+.dashboard-container h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.dashboard-container p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+}
+
+.dashboard-card h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.dashboard-card .company {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.dashboard-card .comments {
+  font-style: italic;
+  margin: 10px 0;
+  color: #444;
+}
+
+.dashboard-card .date {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1e40af;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #111;
+}
+
+.btn-secondary:hover {
+  background: #d1d5db;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #991b1b;
+}
