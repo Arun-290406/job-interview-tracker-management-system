@@ -19,7 +19,7 @@ const CandidateDashboard = () => {
       <section className="dashboard-grid">
         {/* Welcome Card */}
         <div className="dashboard-card">
-          <h2>Welcome, John!</h2>
+          <h2>Welcome, Arun T!</h2>
           <p>Keep track of your applications and interviews.</p>
         </div>
 
